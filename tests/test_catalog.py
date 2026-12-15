@@ -22,6 +22,7 @@ from quant_data.leveraged.constants import LEVERAGED_SYNTHETIC_TARGETS
 BY_NAME = {dataset.name: dataset for dataset in CATALOG}
 
 US_LEVERAGED_INVERSE = ("DDM", "DOG", "DXD", "PSQ", "QID", "SDOW", "SDS", "SH", "SPXU", "SQQQ", "UDOW")
+COMMODITY_ETFS = ("USO", "UNG", "DBB", "DBA", "SLV")
 KR_ETFS = ("069500", "114800", "122630", "229200", "233740", "251340", "252670", "261240", "261250")
 KR_INDEXES = ("1001", "1028", "2001", "2203")
 KR_NAVS = ("261240_NAV", "261250_NAV")
@@ -64,6 +65,7 @@ class TestMethods:
                 "^VIX",
                 "FEAR_GREED",
                 *US_LEVERAGED_INVERSE,
+                *COMMODITY_ETFS,
                 *KR_ETFS,
                 *KR_INDEXES,
                 *KR_NAVS,
@@ -156,6 +158,7 @@ class TestFiles:
             ("QQQ", ("storage/prices/QQQ_raw.csv", "storage/prices/QQQ_adjusted.csv")),
             ("TQQQ", ("storage/prices/TQQQ_raw.csv", "storage/prices/TQQQ_adjusted.csv")),
             ("SQQQ", ("storage/prices/SQQQ_raw.csv", "storage/prices/SQQQ_adjusted.csv")),
+            ("USO", ("storage/prices/USO_raw.csv", "storage/prices/USO_adjusted.csv")),
             ("^NDX", ("storage/prices/^NDX_raw.csv",)),
             ("^DJI", ("storage/prices/^DJI_raw.csv",)),
             ("VFINX", ("storage/prices/VFINX_adjusted.csv",)),

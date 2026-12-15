@@ -166,6 +166,8 @@ CATALOG: tuple[Dataset, ...] = (
         _fund(name, Method.FIXED)
         for name in ("DDM", "DOG", "DXD", "PSQ", "QID", "SDOW", "SDS", "SH", "SPXU", "SQQQ", "UDOW")
     ),
+    # quant 위성 연구(원자재 롱 · 숏 추세)의 원자재 ETF — 고정(Q40)
+    *(_fund(name, Method.FIXED) for name in ("USO", "UNG", "DBB", "DBA", "SLV")),
     # 국내 — 고정(조사 전용 · 국내 합성 2단계에서 바뀜). 국내 수정주가는 가공(kr_adjusted_path)
     *(
         _kr_etf(code)
