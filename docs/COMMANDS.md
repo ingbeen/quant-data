@@ -13,15 +13,15 @@
 
 ```bash
 # 받을 마지막 날은 기본 그저께 (뉴욕에서 그날 봉이 끝나기 전인 날은 빠진다)
-poetry run python scripts/update.py
-poetry run python scripts/update.py --end 2026-11-06
+uv run python scripts/update.py
+uv run python scripts/update.py --end 2026-11-06
 
 # 멈춘 뒤 사람이 정한 자료에만 — 옛 값 · 옛 끝날 그대로 / 이번 응답으로 덮어씀 (여러 번 줄 수 있다)
-poetry run python scripts/update.py --exclude QQQ
-poetry run python scripts/update.py --accept QQQ
+uv run python scripts/update.py --exclude QQQ
+uv run python scripts/update.py --accept QQQ
 
 # 받지 않고 지금 파일로 가공 · 매니페스트만 — 가공 코드를 고친 뒤. 기준일은 매니페스트의 것
-poetry run python scripts/update.py --no-fetch
+uv run python scripts/update.py --no-fetch
 ```
 
 비트코인은 뉴욕이 아니라 UTC 하루(한국 09:00 에 바뀐다)를 따르고, Coin Metrics 는 그날 값을 다음 날 UTC 새벽에 채운다. `--end` 로
@@ -40,6 +40,8 @@ poetry run python scripts/update.py --no-fetch
 사용처 저장소의 받는 폴더(그 안에 `quant_data_files.txt` 목록)로 복사한다. 표준 라이브러리만 써서 파이썬 3.10 이상의 `python3`
 면 가상환경 없이 돈다 — macOS 기본 `/usr/bin/python3`(3.9)는 안내와 함께 멈춘다.
 
+`.python-version` 은 `3.12` 까지만 적는다 — 끝자리까지 적었는데 pyenv 에 그 버전이 없으면, 아래 `python3` 가 에러 없이 다른 버전으로 바뀐다.
+
 ```bash
 python3 scripts/export.py --to ../quant/storage/stock
 python3 scripts/export.py --to ../quant/storage/futures
@@ -52,14 +54,14 @@ python3 scripts/export.py --to ../verify-lab/storage/market
 
 ```bash
 # 전체 검증 (Ruff + PyRight + Pytest)
-poetry run python validate_project.py
+uv run python validate_project.py
 
 # 테스트 + 커버리지만
-poetry run python validate_project.py --cov
+uv run python validate_project.py --cov
 ```
 
 ## 코드 포맷
 
 ```bash
-poetry run black .
+uv run black .
 ```

@@ -1,30 +1,32 @@
-[tool.poetry]
+[project]
 name = "quant-data"
-authors = ["Yubeen"]
 version = "0.1.0"
 description = "시세 받기 · 판정 · 합성을 한곳에서 관리하고 사용처 저장소로 내보내는 데이터 저장소"
-packages = [
-    {include = "quant_data", from = "src"},
+authors = [{ name = "Yubeen" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas>=2.0.0,<3",
+    "yfinance>=0.2.0,<0.3",
+    "pykrx>=1.0,<2",
+    "python-dotenv>=1.2.2,<2",
 ]
 
-[tool.poetry.dependencies]
-python = "~3.12"
-pandas = "^2.0.0"
-yfinance = "^0.2.0"
-pykrx = "^1.0"
-python-dotenv = "^1.2.2"
-
-[tool.poetry.group.dev.dependencies]
-black = "^23.0.0"
-ruff = "^0.8.0"
-pandas-stubs = "^2.0.0"
-pytest = "^9.0.2"
-pytest-cov = "^7.0.0"
-pyright = "^1.1.407"
+[dependency-groups]
+dev = [
+    "black>=23.0.0,<24",
+    "ruff>=0.8.0,<0.9",
+    "pandas-stubs>=2.0.0,<3",
+    "pytest>=9.0.2,<10",
+    "pytest-cov>=7.0.0,<8",
+    "pyright>=1.1.407,<2",
+]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv]
+python-preference = "only-managed"
 
 [tool.black]
 line-length = 120

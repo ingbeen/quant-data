@@ -6,17 +6,18 @@
 AI가 실행하고 로그를 읽어 문제를 수정할 수 있도록 명확한 출력을 제공합니다.
 
 사용법:
-    poetry run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest)
-    poetry run python validate_project.py --only-lint    # Ruff만 실행
-    poetry run python validate_project.py --only-pyright # PyRight만 실행
-    poetry run python validate_project.py --only-tests   # Pytest만 실행
-    poetry run python validate_project.py --cov          # Pytest + 커버리지만 실행
+    uv run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest)
+    uv run python validate_project.py --only-lint    # Ruff만 실행
+    uv run python validate_project.py --only-pyright # PyRight만 실행
+    uv run python validate_project.py --only-tests   # Pytest만 실행
+    uv run python validate_project.py --cov          # Pytest + 커버리지만 실행
 """
 
 import argparse
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 
 def print_section(title: str) -> None:
@@ -28,7 +29,7 @@ def print_section(title: str) -> None:
 
 def _run_tool(cmd: list[str]) -> subprocess.CompletedProcess[str]:
     """도구를 실행하고 그 출력을 그대로 보여 줍니다. 통과 여부는 종료 코드(0 = 통과)로 판정합니다."""
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, cwd=Path(__file__).resolve().parent, capture_output=True, text=True)
 
     if result.stdout:
         print(result.stdout)
@@ -45,7 +46,7 @@ def run_ruff() -> bool:
     Returns:
         bool: 성공 여부
     """
-    success = _run_tool(["poetry", "run", "ruff", "check", "."]).returncode == 0
+    success = _run_tool(["uv", "run", "ruff", "check", "."]).returncode == 0
     print("[OK] Ruff 체크 통과" if success else "[FAIL] Ruff 체크 실패")
     return success
 
@@ -57,7 +58,7 @@ def run_pyright() -> bool:
     Returns:
         bool: 성공 여부
     """
-    success = _run_tool(["poetry", "run", "pyright"]).returncode == 0
+    success = _run_tool(["uv", "run", "pyright"]).returncode == 0
     print("[OK] PyRight 체크 통과" if success else "[FAIL] PyRight 체크 실패")
     return success
 
@@ -74,7 +75,7 @@ def run_pytest(with_coverage: bool = False) -> tuple[bool, str]:
     """
     if with_coverage:
         cmd = [
-            "poetry",
+            "uv",
             "run",
             "pytest",
             "--cov=src/quant_data",
@@ -83,7 +84,7 @@ def run_pytest(with_coverage: bool = False) -> tuple[bool, str]:
             "-v",
         ]
     else:
-        cmd = ["poetry", "run", "pytest", "tests/", "-v"]
+        cmd = ["uv", "run", "pytest", "tests/", "-v"]
 
     result = _run_tool(cmd)
 
@@ -109,11 +110,11 @@ def parse_args() -> argparse.Namespace:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 사용 예시:
-  poetry run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest)
-  poetry run python validate_project.py --only-lint    # Ruff만 실행
-  poetry run python validate_project.py --only-pyright # PyRight만 실행
-  poetry run python validate_project.py --only-tests   # Pytest만 실행
-  poetry run python validate_project.py --cov          # Pytest + 커버리지만 실행
+  uv run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest)
+  uv run python validate_project.py --only-lint    # Ruff만 실행
+  uv run python validate_project.py --only-pyright # PyRight만 실행
+  uv run python validate_project.py --only-tests   # Pytest만 실행
+  uv run python validate_project.py --cov          # Pytest + 커버리지만 실행
 
 참고:
   --only-* 옵션들은 상호 배타적입니다. 하나만 선택할 수 있습니다.

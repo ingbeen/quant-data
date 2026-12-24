@@ -5,7 +5,7 @@
 쓴다(결정 Q2 · Q19). 사용처는 이 사본을 결과와 함께 커밋한다.
 
 표준 라이브러리만 쓰고 quant_data 의 다른 모듈도 import 하지 않는다 — 사용처 저장소의 세션이 그 저장소의 파이썬으로
-`python3 <데이터 저장소>/scripts/export.py` 를 돌려도 된다(다른 저장소의 `poetry run` 은 엉뚱한 가상환경을 잡는다).
+`python3 <데이터 저장소>/scripts/export.py` 를 돌려도 된다(그 저장소의 가상환경에 quant_data 가 없어도 돈다).
 그래서 매니페스트 키 · 경로를 여기 따로 두고, 갱신 쪽(manifest · constants)과 같은지는 테스트가 지킨다.
 """
 
