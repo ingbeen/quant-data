@@ -26,6 +26,8 @@ COL_ADJ_CLOSE: Final = "Adj Close"
 COL_DIVIDENDS: Final = "Dividends"
 COL_STOCK_SPLITS: Final = "Stock Splits"
 
+_HISTORY_START: Final = "1900-01-01"
+
 # 받을 마지막 날의 기본 — 한국 날짜 D 의 0시에도 뉴욕 D−1 장이 열려 있을 수 있음 → 시각을 따지지 않고 늘 마감된 D−2 까지
 EXCLUDED_RECENT_DAYS: Final = 2
 NEW_YORK_TIMEZONE: Final = "America/New_York"
@@ -113,7 +115,7 @@ def fetch_yahoo(ticker: str) -> YahooResponse:
     Raises:
         ValueError: 데이터가 없을 때, 응답에 수정 종가 · 배당 · 분할 열이 없을 때
     """
-    history = yf.Ticker(ticker).history(period="max", auto_adjust=False, raise_errors=True)
+    history = yf.Ticker(ticker).history(start=_HISTORY_START, auto_adjust=False, raise_errors=True)
     if history.empty:
         raise ValueError(f"데이터를 찾을 수 없습니다: {ticker}")
     missing = [col for col in (COL_ADJ_CLOSE, COL_DIVIDENDS, COL_STOCK_SPLITS) if col not in history.columns]

@@ -72,11 +72,12 @@ class TestFetchYahoo:
 
     def test_requests_full_period_raw_with_errors_raised(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """
-        목적: 결과를 좌우하는 인자를 기본값에 맡기지 않는다 — 전체 기간 · 원본가 · 실패는 예외
+        목적: 결과를 좌우하는 인자를 기본값에 맡기지 않는다 — 전체 기간 · 원본가 · 실패는 예외.
+              지금 시각에 따라 움직이는 시작일을 쓰지 않는다(결정 Q41)
 
         Given: 대역 응답
         When: fetch_yahoo("TEST")
-        Then: history 가 period="max", auto_adjust=False, raise_errors=True 로 한 번 불린다
+        Then: history 가 start="1900-01-01", auto_adjust=False, raise_errors=True 로 한 번 불린다
         """
         # Given
         ticker = _mock_ticker(monkeypatch, _history())
@@ -85,7 +86,7 @@ class TestFetchYahoo:
         fetch_yahoo("TEST")
 
         # Then
-        ticker.history.assert_called_once_with(period="max", auto_adjust=False, raise_errors=True)
+        ticker.history.assert_called_once_with(start="1900-01-01", auto_adjust=False, raise_errors=True)
 
     def test_raw_and_adjusted_from_one_response(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """
