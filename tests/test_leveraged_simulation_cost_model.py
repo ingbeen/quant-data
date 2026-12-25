@@ -193,7 +193,7 @@ class TestCalculateDailyCost:
         expected_daily_cost = expected_annual_cost / TRADING_DAYS_PER_YEAR
 
         assert daily_cost == pytest.approx(expected_daily_cost, abs=1e-6), (
-            f"leverage={leverage}일 때 비용 계산: " f"기대={expected_daily_cost:.6f}, 실제={daily_cost:.6f}"
+            f"leverage={leverage}일 때 비용 계산: 기대={expected_daily_cost:.6f}, 실제={daily_cost:.6f}"
         )
 
 
@@ -455,9 +455,9 @@ class TestSoftplusFunctions:
         large_positive = 700.0  # exp(700)은 overflow 위험
         result_pos = _softplus(large_positive)
         assert math.isfinite(result_pos), f"_softplus({large_positive})가 유한하지 않음: {result_pos}"
-        assert result_pos == pytest.approx(
-            large_positive, abs=1.0
-        ), f"_softplus({large_positive}) ≈ {large_positive} 예상"
+        assert result_pos == pytest.approx(large_positive, abs=1.0), (
+            f"_softplus({large_positive}) ≈ {large_positive} 예상"
+        )
 
         # 큰 음수: softplus(x) ≈ 0 (하지만 > 0)
         large_negative = -700.0
@@ -587,7 +587,9 @@ class TestDynamicFundingSpread:
         expected_diff = (spread_diff + ffr_diff) * 2 / TRADING_DAYS_PER_YEAR
 
         actual_diff = daily_cost_feb - daily_cost_jan
-        assert actual_diff == pytest.approx(expected_diff, abs=1e-10), f"기대 차이={expected_diff}, 실제 차이={actual_diff}"
+        assert actual_diff == pytest.approx(expected_diff, abs=1e-10), (
+            f"기대 차이={expected_diff}, 실제 차이={actual_diff}"
+        )
 
     def test_dict_spread_fallback_within_limit(self):
         """

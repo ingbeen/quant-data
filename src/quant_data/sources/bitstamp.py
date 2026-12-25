@@ -56,7 +56,9 @@ def request_ohlc_page(start: int) -> list[dict[str, Any]]:
     try:
         ohlc = json.loads(body)["data"]["ohlc"]
     except (json.JSONDecodeError, KeyError, TypeError):
-        raise ValueError(f"Bitstamp 응답 모양이 예상과 다릅니다 (data.ohlc 없음) - 시작 시각: {start}, 앞부분: {body[:200]}") from None
+        raise ValueError(
+            f"Bitstamp 응답 모양이 예상과 다릅니다 (data.ohlc 없음) - 시작 시각: {start}, 앞부분: {body[:200]}"
+        ) from None
     if not isinstance(ohlc, list):
         raise ValueError(f"Bitstamp 응답의 data.ohlc 가 목록이 아닙니다 - 시작 시각: {start}")
     return ohlc
@@ -107,7 +109,9 @@ def fetch_ohlc_history() -> pd.DataFrame:
             raise ValueError(f"Bitstamp 봉에 읽을 수 있는 timestamp 가 없습니다 - 시작 시각: {start}") from None
         if not fresh:
             if not rows:
-                raise ValueError(f"Bitstamp 첫 페이지가 빈 응답입니다 — 시작 시각이 첫 거래일보다 앞이면 에러 없이 빈 응답이 옵니다 (시작 시각: {start})")
+                raise ValueError(
+                    f"Bitstamp 첫 페이지가 빈 응답입니다 — 시작 시각이 첫 거래일보다 앞이면 에러 없이 빈 응답이 옵니다 (시작 시각: {start})"
+                )
             break
         rows.extend(fresh)
         start = max(int(row["timestamp"]) for row in fresh) + DAY_SECONDS

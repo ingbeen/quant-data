@@ -205,9 +205,7 @@ def check_coin_cross(
             continue
         difference = closes[day] / value - 1
         if abs(difference) > tolerance:
-            detail = (
-                f"종가 {closes[day]:,.2f} · {reference_name} {value:,.2f} — 차이 {difference:+.2%} (기준 {tolerance:.0%})"
-            )
+            detail = f"종가 {closes[day]:,.2f} · {reference_name} {value:,.2f} — 차이 {difference:+.2%} (기준 {tolerance:.0%})"
             failures.append(NewDayFailure(ticker, day, Check.COIN_CROSS_CHECK, detail))
     return failures
 
@@ -234,7 +232,9 @@ def load_allowlist(path: Path) -> list[AllowlistEntry]:
         if not reason:
             raise ValueError(f"{where}: 사유가 비었습니다")
         if not evidence:
-            raise ValueError(f"{where}: 근거가 비었습니다 — 그날 벤치마크 지수의 변동 · 함께 넘은 종목처럼 확인한 근거를 적으세요")
+            raise ValueError(
+                f"{where}: 근거가 비었습니다 — 그날 벤치마크 지수의 변동 · 함께 넘은 종목처럼 확인한 근거를 적으세요"
+            )
         key = (ticker, day, check)
         if key in seen:
             raise ValueError(f"{where}: 같은 종목 · 날짜 · 검사가 두 줄입니다(중복) — {ticker} {day} {check.value}")

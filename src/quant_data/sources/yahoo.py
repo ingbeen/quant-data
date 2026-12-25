@@ -70,7 +70,9 @@ def resolve_cutoff_date(end_date: date | None, now: datetime) -> date:
     new_york_now = now.astimezone(_new_york_zone())
     closed = new_york_now.date() if new_york_now.time() >= NEW_YORK_DAY_END else new_york_now.date() - timedelta(days=1)
     if closed < end_date:
-        logger.debug(f"뉴욕에서 그날 봉이 끝나기({NEW_YORK_DAY_END:%H:%M}) 전인 날은 빼고 {closed} 까지 받습니다 (요청 {end_date})")
+        logger.debug(
+            f"뉴욕에서 그날 봉이 끝나기({NEW_YORK_DAY_END:%H:%M}) 전인 날은 빼고 {closed} 까지 받습니다 (요청 {end_date})"
+        )
     return min(end_date, closed)
 
 
@@ -79,7 +81,8 @@ def _new_york_zone() -> ZoneInfo:
         return ZoneInfo(NEW_YORK_TIMEZONE)
     except ZoneInfoNotFoundError:
         raise ZoneInfoNotFoundError(
-            f"뉴욕 시간대 자료({NEW_YORK_TIMEZONE})가 없습니다 — 운영체제의 tzdata 를 설치하거나 " f"`uv add tzdata` 로 넣은 뒤 다시 실행하세요"
+            f"뉴욕 시간대 자료({NEW_YORK_TIMEZONE})가 없습니다 — 운영체제의 tzdata 를 설치하거나 "
+            f"`uv add tzdata` 로 넣은 뒤 다시 실행하세요"
         ) from None
 
 

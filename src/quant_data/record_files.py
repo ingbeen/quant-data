@@ -18,7 +18,9 @@ def read_record_rows(path: Path, columns: tuple[str, ...], name: str) -> list[tu
         ValueError: 헤더가 columns 가 아닐 때, 칸 수가 다른 줄이 있을 때
     """
     if not path.exists():
-        raise FileNotFoundError(f"{name} 파일이 없습니다: {path} — 헤더({','.join(columns)})만 있는 파일이라도 두어야 합니다")
+        raise FileNotFoundError(
+            f"{name} 파일이 없습니다: {path} — 헤더({','.join(columns)})만 있는 파일이라도 두어야 합니다"
+        )
     with path.open(encoding="utf-8-sig", newline="") as file:
         reader = list(csv.reader(file))
     if not reader or tuple(cell.strip() for cell in reader[0]) != columns:

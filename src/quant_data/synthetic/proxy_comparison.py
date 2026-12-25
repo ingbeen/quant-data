@@ -150,7 +150,9 @@ def align_closes(proxy_df: pd.DataFrame, actual_df: pd.DataFrame) -> pd.DataFram
     merged = proxy.merge(actual, on=COL_DATE, how="inner")
     if len(merged) < 2:
         start = actual_df[COL_DATE].iloc[0]
-        raise ValueError(f"두 시세의 겹치는 날이 2개 미만입니다({len(merged)}개) — 실물 첫 거래일 {start} 이후에 대용 시세가 있는지 확인하세요")
+        raise ValueError(
+            f"두 시세의 겹치는 날이 2개 미만입니다({len(merged)}개) — 실물 첫 거래일 {start} 이후에 대용 시세가 있는지 확인하세요"
+        )
     return merged[[COL_DATE, COL_PROXY, COL_ACTUAL]]
 
 

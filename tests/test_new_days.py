@@ -434,7 +434,13 @@ class TestLoadAllowlist:
 
         # Then
         assert entries == [
-            AllowlistEntry("QQQ", date(2020, 3, 13), Check.TRACKING, "코로나 급락 반등", "그날 나스닥100 +9.35% · TQQQ 도 함께 넘음"),
+            AllowlistEntry(
+                "QQQ",
+                date(2020, 3, 13),
+                Check.TRACKING,
+                "코로나 급락 반등",
+                "그날 나스닥100 +9.35% · TQQQ 도 함께 넘음",
+            ),
             AllowlistEntry(
                 "BTCUSD",
                 date(2014, 2, 24),

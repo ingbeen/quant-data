@@ -890,9 +890,12 @@ class TestFormatAbnormalBlock:
 
         # Then
         lines = block.splitlines()
-        accept_line = lines.index("  --accept TQQQ = 응답으로 덮어씀(위 변화가 저장됨) · --exclude TQQQ = 기존 파일 그대로(새 날짜도 붙지 않음)")
+        accept_line = lines.index(
+            "  --accept TQQQ = 응답으로 덮어씀(위 변화가 저장됨) · --exclude TQQQ = 기존 파일 그대로(새 날짜도 붙지 않음)"
+        )
         assert lines[accept_line + 1] == (
-            "  분할로 보이는 변화(2026-01-12 · 2배)는 운용사 공시와 날짜 · 비율을 맞춰 본 뒤 --accept 하세요" " — --exclude 하면 다음 갱신에서도 다시 멈춥니다"
+            "  분할로 보이는 변화(2026-01-12 · 2배)는 운용사 공시와 날짜 · 비율을 맞춰 본 뒤 --accept 하세요"
+            " — --exclude 하면 다음 갱신에서도 다시 멈춥니다"
         )
 
     def test_block_without_dividends(self) -> None:

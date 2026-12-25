@@ -70,7 +70,9 @@ def load_monthly_data(path: Path) -> pd.DataFrame:
         FileNotFoundError: 파일이 존재하지 않을 때
     """
     if not path.exists():
-        raise FileNotFoundError(f"월별 데이터 파일을 찾을 수 없습니다: {path} — git 이 추적하는 파일이니 지워졌다면 저장소에서 되살리세요")
+        raise FileNotFoundError(
+            f"월별 데이터 파일을 찾을 수 없습니다: {path} — git 이 추적하는 파일이니 지워졌다면 저장소에서 되살리세요"
+        )
 
     df = pd.read_csv(path)
     logger.debug(f"월별 데이터 로드 완료: {path} ({len(df)}개월)")
@@ -131,7 +133,8 @@ def _create_monthly_data_dict(
         # 중복 월 발견 시 즉시 예외 (데이터 무결성 보장)
         if month_key in data_dict:
             raise ValueError(
-                f"{data_type} 데이터 무결성 오류: 월 {month_key}이(가) 중복 존재합니다. " f"기존 값: {data_dict[month_key]}, 중복 값: {value}"
+                f"{data_type} 데이터 무결성 오류: 월 {month_key}이(가) 중복 존재합니다. "
+                f"기존 값: {data_dict[month_key]}, 중복 값: {value}"
             )
 
         data_dict[month_key] = value
@@ -329,14 +332,18 @@ def parse_fred_ffr_csv(csv_text: str) -> pd.DataFrame:
     """
     raw = pd.read_csv(io.StringIO(csv_text), dtype=str, keep_default_na=False)
     if tuple(raw.columns) != _FRED_COLUMNS:
-        raise ValueError(f"FRED 금리 CSV 의 헤더가 {list(_FRED_COLUMNS)} 가 아닙니다: {list(raw.columns)} — FRED 형식이 바뀌었는지 확인하세요")
+        raise ValueError(
+            f"FRED 금리 CSV 의 헤더가 {list(_FRED_COLUMNS)} 가 아닙니다: {list(raw.columns)} — FRED 형식이 바뀌었는지 확인하세요"
+        )
     if raw.empty:
         raise ValueError("FRED 금리 CSV 에 값이 비어 있습니다")
 
     date_col, value_col = _FRED_COLUMNS
     bad_dates = raw.loc[~raw[date_col].str.fullmatch(_FRED_MONTH_START_PATTERN), date_col].tolist()
     if bad_dates:
-        raise ValueError(f"FRED 금리의 날짜가 그달 1일(YYYY-MM-01)이 아닙니다: {bad_dates[:5]} — 월별 시리즈인지 확인하세요")
+        raise ValueError(
+            f"FRED 금리의 날짜가 그달 1일(YYYY-MM-01)이 아닙니다: {bad_dates[:5]} — 월별 시리즈인지 확인하세요"
+        )
 
     # 빠진 달은 조회가 이전 달 값으로 조용히 메움 → 받을 때 막음
     months = raw[date_col].str[:7].tolist()
@@ -374,7 +381,9 @@ def fetch_ffr_monthly() -> pd.DataFrame:
 
     ffr_df = parse_fred_ffr_csv(csv_text)
     create_ffr_dict(ffr_df)
-    logger.debug(f"FRED 연방기금금리 받음: {len(ffr_df)}개월, {ffr_df[COL_FFR_DATE].iloc[0]} ~ {ffr_df[COL_FFR_DATE].iloc[-1]}")
+    logger.debug(
+        f"FRED 연방기금금리 받음: {len(ffr_df)}개월, {ffr_df[COL_FFR_DATE].iloc[0]} ~ {ffr_df[COL_FFR_DATE].iloc[-1]}"
+    )
     return ffr_df
 
 

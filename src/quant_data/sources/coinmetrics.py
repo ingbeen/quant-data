@@ -65,7 +65,9 @@ def _request_page(url: str) -> dict[str, Any]:
     except json.JSONDecodeError:
         raise ValueError(f"Coin Metrics 응답이 JSON 이 아닙니다 - URL: {url}, 앞부분: {body[:200]}") from None
     if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-        raise ValueError(f"Coin Metrics 응답 모양이 예상과 다릅니다 (data 목록 없음) - URL: {url}, 앞부분: {body[:200]}")
+        raise ValueError(
+            f"Coin Metrics 응답 모양이 예상과 다릅니다 (data 목록 없음) - URL: {url}, 앞부분: {body[:200]}"
+        )
     return payload
 
 
@@ -97,7 +99,9 @@ def parse_metric_rows(rows: list[dict[str, Any]], metric: str) -> pd.DataFrame:
     times = pd.to_datetime(frame["time"], utc=True)
     off_midnight = times != times.dt.normalize()
     if off_midnight.any():
-        raise ValueError(f"UTC 자정이 아닌 시각이 있습니다 - 지표: {metric}, 예시: {frame.loc[off_midnight, 'time'].head().tolist()}")
+        raise ValueError(
+            f"UTC 자정이 아닌 시각이 있습니다 - 지표: {metric}, 예시: {frame.loc[off_midnight, 'time'].head().tolist()}"
+        )
     values = frame[metric] if metric in frame.columns else pd.Series(math.nan, index=frame.index)
     return pd.DataFrame({COL_DATE: times.dt.date, COL_VALUE: pd.to_numeric(values, errors="coerce")})
 
@@ -122,5 +126,7 @@ def fetch_coinmetrics_series(metric: str, now: datetime) -> pd.DataFrame:
             f"유한한 양수가 아닌 값 발견(0 이하 · 무한대) - 지표: {metric}, 날짜: {frame.loc[invalid, COL_DATE].head().tolist()}"
         )
     require_complete_range(frame[COL_DATE], first_day=FIRST_DAY, now=now, publication_lag_days=PUBLICATION_LAG_DAYS)
-    logger.debug(f"Coin Metrics {metric}: {len(frame):,}행 받음 ({frame[COL_DATE].iloc[0]} ~ {frame[COL_DATE].iloc[-1]})")
+    logger.debug(
+        f"Coin Metrics {metric}: {len(frame):,}행 받음 ({frame[COL_DATE].iloc[0]} ~ {frame[COL_DATE].iloc[-1]})"
+    )
     return frame

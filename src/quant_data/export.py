@@ -65,11 +65,15 @@ def read_list_file(path: Path) -> list[str]:
             continue
         pure = PurePosixPath(entry)
         if pure.is_absolute() or ".." in pure.parts:
-            raise ValueError(f"{path} {line_number}행: {entry} 는 storage 밖을 가리킵니다 — storage 기준 경로를 적으세요")
+            raise ValueError(
+                f"{path} {line_number}행: {entry} 는 storage 밖을 가리킵니다 — storage 기준 경로를 적으세요"
+            )
         if entry in entries:
             raise ValueError(f"{path} {line_number}행: {entry} 가 두 번 적혔습니다(중복)")
         if pure.name in names:
-            raise ValueError(f"{path} {line_number}행: {entry} 와 {names[pure.name]} 가 받는 폴더에서 같은 이름 {pure.name} 이 됩니다")
+            raise ValueError(
+                f"{path} {line_number}행: {entry} 와 {names[pure.name]} 가 받는 폴더에서 같은 이름 {pure.name} 이 됩니다"
+            )
         names[pure.name] = entry
         entries.append(entry)
     return entries
@@ -97,7 +101,9 @@ def read_repo_state(
         check=False,
     )
     if status.returncode != 0:
-        raise RuntimeError(f"git 상태를 읽지 못했습니다(종료 코드 {status.returncode}): {status.stderr.strip()} — {root}")
+        raise RuntimeError(
+            f"git 상태를 읽지 못했습니다(종료 코드 {status.returncode}): {status.stderr.strip()} — {root}"
+        )
     tokens = [token for token in status.stdout.split("\0") if token]
     uncommitted: list[str] = []
     skip_next = False
@@ -130,13 +136,17 @@ def export_files(
     sources = [STORAGE_DIR / entry for entry in entries]
     missing = [entry for entry, source in zip(entries, sources, strict=True) if not (root / source).is_file()]
     if missing:
-        raise ValueError(f"목록에 있는데 데이터 저장소에 없는 파일: {missing} — 갱신을 먼저 돌렸는지, 이름이 맞는지 확인하세요")
+        raise ValueError(
+            f"목록에 있는데 데이터 저장소에 없는 파일: {missing} — 갱신을 먼저 돌렸는지, 이름이 맞는지 확인하세요"
+        )
 
     manifest = _read_manifest(root / MANIFEST_PATH)
     files: dict[str, Any] = manifest[KEY_FILES]
     not_in_manifest = [source.as_posix() for source in sources if source.as_posix() not in files]
     if not_in_manifest:
-        raise ValueError(f"데이터 저장소 매니페스트에 없는 파일: {not_in_manifest} — 매니페스트가 낡았거나 갱신 밖에서 만든 파일입니다")
+        raise ValueError(
+            f"데이터 저장소 매니페스트에 없는 파일: {not_in_manifest} — 매니페스트가 낡았거나 갱신 밖에서 만든 파일입니다"
+        )
 
     state = read_state(root, [*sources, MANIFEST_PATH])
     copied: list[str] = []

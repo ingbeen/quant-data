@@ -173,7 +173,9 @@ def _find_perth_average_columns(header: list[list[str]]) -> dict[str, int]:
         found[target] = col
     missing = [target for target in _PERTH_AVERAGE_COLUMNS.values() if target not in found]
     if missing:
-        raise ValueError(f"Perth Mint 금값 CSV 에 Gold · Average 열 {missing} 이 없습니다 — 형식이 바뀌었는지 확인하세요")
+        raise ValueError(
+            f"Perth Mint 금값 CSV 에 Gold · Average 열 {missing} 이 없습니다 — 형식이 바뀌었는지 확인하세요"
+        )
     return found
 
 
@@ -311,7 +313,8 @@ def save_gold_proxy_sources(perth_csv_text: str, aud_usd_csv_text: str, perth_pa
         lost = sorted(_observed_cells(reader(path)) - _observed_cells(new_df))
         if lost:
             raise ValueError(
-                f"받은 {name} 이 기존 파일 {path} 의 값 {len(lost)}칸을 덮지 못합니다(예: {lost[:5]}) — " "응답이 잘렸는지 확인하세요. 기존 파일은 그대로 둡니다"
+                f"받은 {name} 이 기존 파일 {path} 의 값 {len(lost)}칸을 덮지 못합니다(예: {lost[:5]}) — "
+                "응답이 잘렸는지 확인하세요. 기존 파일은 그대로 둡니다"
             )
 
     for df, path in ((perth_df, perth_path), (aud_usd_df, aud_usd_path)):

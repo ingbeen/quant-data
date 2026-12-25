@@ -257,7 +257,9 @@ def _date_issues(existing_dates: pd.Series, known_dates: pd.Series) -> list[_Iss
     if inside:
         issues.append(_Issue(_DATE_ISSUE_WEIGHT, f"기존 기간 안에 새 날짜 {len(inside):,}개 — {_span(inside)}"))
     if before:
-        issues.append(_Issue(_DATE_ISSUE_WEIGHT, f"기존 첫날({first}) 앞에 날짜 {len(before):,}개가 생김 — {_span(before)}"))
+        issues.append(
+            _Issue(_DATE_ISSUE_WEIGHT, f"기존 첫날({first}) 앞에 날짜 {len(before):,}개가 생김 — {_span(before)}")
+        )
     return issues
 
 
@@ -358,10 +360,14 @@ def _step_findings(
         if record is None:
             issues.append(_Issue(abs(step), f"{prefix} — {records.unrecorded_cause(step, day)}"))
         elif not _usable(record.factor):
-            issues.append(_Issue(abs(step), f"{prefix} — 조정 비율을 셀 수 없는 기록 (응답 기록: {record.description})"))
+            issues.append(
+                _Issue(abs(step), f"{prefix} — 조정 비율을 셀 수 없는 기록 (응답 기록: {record.description})")
+            )
         # 크기에 비례한 허용은 분할(1 ÷ 배수) 같은 큰 기록에 다른 변화를 함께 묻힘 → 비율로 견줌
         elif abs((1 + step) / record.factor - 1) > float(allowed[k]):
-            issues.append(_Issue(abs(step), f"{prefix} — 기록대로면 {record.factor - 1:+.3%} (응답 기록: {record.description})"))
+            issues.append(
+                _Issue(abs(step), f"{prefix} — 기록대로면 {record.factor - 1:+.3%} (응답 기록: {record.description})")
+            )
         elif record.splits:
             # 분할은 기록과 맞아도 사람이 공시와 맞춰 본 뒤 받아들임 (결정 Q23)
             matched_rows.add(row)
@@ -479,10 +485,13 @@ def format_abnormal_block(
             lines.append(f"  - 응답의 최근 배당: {recent}")
         else:
             lines.append("  - 응답에 배당 기록 없음")
-        lines.append(f"  --accept {name} = 응답으로 덮어씀(위 변화가 저장됨) · --exclude {name} = 기존 파일 그대로(새 날짜도 붙지 않음)")
+        lines.append(
+            f"  --accept {name} = 응답으로 덮어씀(위 변화가 저장됨) · --exclude {name} = 기존 파일 그대로(새 날짜도 붙지 않음)"
+        )
         if revision.split_changes:
             splits = ", ".join(f"{day} · {ratio:g}배" for day, ratio in revision.split_changes)
             lines.append(
-                f"  분할로 보이는 변화({splits})는 운용사 공시와 날짜 · 비율을 맞춰 본 뒤 --accept 하세요" " — --exclude 하면 다음 갱신에서도 다시 멈춥니다"
+                f"  분할로 보이는 변화({splits})는 운용사 공시와 날짜 · 비율을 맞춰 본 뒤 --accept 하세요"
+                " — --exclude 하면 다음 갱신에서도 다시 멈춥니다"
             )
     return "\n".join(lines)

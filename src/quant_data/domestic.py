@@ -92,13 +92,17 @@ def build_kr_adjusted(raw: pd.DataFrame, yahoo_dividends: pd.DataFrame) -> KrAdj
         if gap > 0:
             amount = dividends.get(day)
             if amount is None:
-                notes.append((day, f"{day} 기준가 −{gap:,.0f}원 (전날 종가의 {gap / previous:.2%}) — 야후 기록 없음, KRX 를 씀"))
+                notes.append(
+                    (day, f"{day} 기준가 −{gap:,.0f}원 (전날 종가의 {gap / previous:.2%}) — 야후 기록 없음, KRX 를 씀")
+                )
             else:
                 seen_yahoo.add(day)
                 if 0 <= amount - gap < YAHOO_AMOUNT_WINDOW_WON:
                     base = previous - amount
                 else:
-                    notes.append((day, f"{day} 금액 다름 — KRX 기준가 차이 {gap:,.0f}원 · 야후 {amount:g}원, KRX 를 씀"))
+                    notes.append(
+                        (day, f"{day} 금액 다름 — KRX 기준가 차이 {gap:,.0f}원 · 야후 {amount:g}원, KRX 를 씀")
+                    )
         else:
             notes.append((day, f"{day} 기준가 상승 +{-gap:,.0f}원 (전날 종가의 {-gap / previous:.2%} — 병합 등)"))
         factors[:i] *= base / previous

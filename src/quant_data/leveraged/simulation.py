@@ -206,13 +206,13 @@ def _resolve_spread(d: date, spread_dict: dict[str, float]) -> float:
     spread = lookup_funding_spread(d, spread_dict)
 
     if math.isnan(spread):
-        raise ValueError(f"funding_spread 반환값이 유효하지 않음: NaN (날짜: {d})\n" f"조치: spread dict 값 확인 필요")
+        raise ValueError(f"funding_spread 반환값이 유효하지 않음: NaN (날짜: {d})\n조치: spread dict 값 확인 필요")
 
     if math.isinf(spread):
-        raise ValueError(f"funding_spread 반환값이 유효하지 않음: inf (날짜: {d})\n" f"조치: spread dict 값 확인 필요")
+        raise ValueError(f"funding_spread 반환값이 유효하지 않음: inf (날짜: {d})\n조치: spread dict 값 확인 필요")
 
     if spread <= 0:
-        raise ValueError(f"funding_spread는 양수여야 합니다 (> 0): {spread} (날짜: {d})\n" f"조치: spread 값을 양수로 수정")
+        raise ValueError(f"funding_spread는 양수여야 합니다 (> 0): {spread} (날짜: {d})\n조치: spread 값을 양수로 수정")
 
     return spread
 
@@ -376,7 +376,9 @@ def simulate(
     # 부르는 쪽마다 저장 전 시세 검사가 있다고 기대지 않음 → 계산한 자리에서 멈춤
     non_positive_dates = df.loc[df[COL_LOW] <= 0, COL_DATE].tolist()
     if non_positive_dates:
-        raise ValueError(f"시뮬레이션 가격이 0 이하입니다 — 날짜: {non_positive_dates[:5]}. 기초 자산 시세의 저가를 확인하세요")
+        raise ValueError(
+            f"시뮬레이션 가격이 0 이하입니다 — 날짜: {non_positive_dates[:5]}. 기초 자산 시세의 저가를 확인하세요"
+        )
 
     # Volume: 합성 데이터이므로 0
     df[COL_VOLUME] = 0

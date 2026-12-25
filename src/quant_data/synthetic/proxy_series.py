@@ -22,7 +22,9 @@ def require_strictly_increasing_dates(df: pd.DataFrame, name: str) -> None:
         raise ValueError(f"{name} 시세가 비어 있습니다")
     dates = df[COL_DATE]
     if not (dates.is_monotonic_increasing and dates.is_unique):
-        raise ValueError(f"{name} 시세의 날짜가 중복 없는 오름차순이 아닙니다 — load_stock_data 로 읽은 시세를 넘기세요")
+        raise ValueError(
+            f"{name} 시세의 날짜가 중복 없는 오름차순이 아닙니다 — load_stock_data 로 읽은 시세를 넘기세요"
+        )
 
 
 def compute_seam_scale(proxy_df: pd.DataFrame, actual_df: pd.DataFrame) -> float:
@@ -83,7 +85,9 @@ def deduct_annual_fee(proxy_df: pd.DataFrame, annual_fee_rate: float) -> pd.Data
         ValueError: 보수가 0 이상 1 미만이 아니거나, 날짜가 중복 없는 오름차순이 아닐 때
     """
     if not 0 <= annual_fee_rate < 1:
-        raise ValueError(f"연 보수(annual_fee_rate)는 0 이상 1 미만의 비율이어야 합니다(0.004 = 0.4%): {annual_fee_rate}")
+        raise ValueError(
+            f"연 보수(annual_fee_rate)는 0 이상 1 미만의 비율이어야 합니다(0.004 = 0.4%): {annual_fee_rate}"
+        )
     require_strictly_increasing_dates(proxy_df, "대용")
     dates = pd.to_datetime(proxy_df[COL_DATE])
     # 보수는 해마다 매김 → 거래일 수가 아니라 달력일로 셈 (빈 거래일이 있어도 해마다 같은 보수)
@@ -120,4 +124,6 @@ def require_rows_from_seam_equal_actual(spliced: pd.DataFrame, actual_df: pd.Dat
     from_seam = spliced[spliced[COL_DATE] >= seam_date].reset_index(drop=True)
     expected = actual_df[REQUIRED_COLUMNS].reset_index(drop=True)
     if not from_seam.equals(expected):
-        raise RuntimeError(f"내부 불변조건 위반: 이음매({seam_date}) 뒤 행이 실물과 다릅니다 — 실물 {len(expected)}행, 결과 {len(from_seam)}행")
+        raise RuntimeError(
+            f"내부 불변조건 위반: 이음매({seam_date}) 뒤 행이 실물과 다릅니다 — 실물 {len(expected)}행, 결과 {len(from_seam)}행"
+        )

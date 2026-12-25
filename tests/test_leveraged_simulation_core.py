@@ -75,7 +75,9 @@ class TestSimulate:
 
         # 첫 가격이 initial_price 근처인지 확인 (첫날은 initial_price 유지)
         first_price = simulated_df.iloc[0][COL_CLOSE]
-        assert first_price == pytest.approx(initial_price, abs=1.0), f"첫 가격은 initial_price({initial_price}) 근처여야 합니다"
+        assert first_price == pytest.approx(initial_price, abs=1.0), (
+            f"첫 가격은 initial_price({initial_price}) 근처여야 합니다"
+        )
 
         # 날짜 정렬 확인
         dates = simulated_df[COL_DATE].tolist()
@@ -115,9 +117,9 @@ class TestSimulate:
         final_price = simulated_df.iloc[1][COL_CLOSE]
         expected_price = 30.0 * 1.03
 
-        assert final_price == pytest.approx(
-            expected_price, abs=0.01
-        ), f"레버리지 3배: 30.0 * 1.03 = {expected_price:.2f}, 실제: {final_price:.2f}"
+        assert final_price == pytest.approx(expected_price, abs=0.01), (
+            f"레버리지 3배: 30.0 * 1.03 = {expected_price:.2f}, 실제: {final_price:.2f}"
+        )
 
     def test_high_low_relationship(self):
         """
@@ -674,9 +676,9 @@ class TestSimulateOvernightOpen:
         expected_open_day2 = tqqq_close_day1 * (1 + (102.0 / 100.0 - 1) * 3.0)
         actual_open_day2 = result.iloc[1][COL_OPEN]
 
-        assert actual_open_day2 == pytest.approx(
-            expected_open_day2, abs=0.01
-        ), f"day2 Open: expected={expected_open_day2:.4f}, actual={actual_open_day2:.4f}"
+        assert actual_open_day2 == pytest.approx(expected_open_day2, abs=0.01), (
+            f"day2 Open: expected={expected_open_day2:.4f}, actual={actual_open_day2:.4f}"
+        )
 
         # Then: day3 Open 검증
         # QQQ 오버나이트 수익률 = 104.0 / 105.0 - 1 ≈ -0.00952
@@ -686,9 +688,9 @@ class TestSimulateOvernightOpen:
         expected_open_day3 = tqqq_close_day2 * (1 + overnight_return_day3 * 3.0)
         actual_open_day3 = result.iloc[2][COL_OPEN]
 
-        assert actual_open_day3 == pytest.approx(
-            expected_open_day3, abs=0.01
-        ), f"day3 Open: expected={expected_open_day3:.4f}, actual={actual_open_day3:.4f}"
+        assert actual_open_day3 == pytest.approx(expected_open_day3, abs=0.01), (
+            f"day3 Open: expected={expected_open_day3:.4f}, actual={actual_open_day3:.4f}"
+        )
 
     def test_first_day_open_equals_initial_price(self):
         """

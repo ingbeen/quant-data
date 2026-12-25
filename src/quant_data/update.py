@@ -221,7 +221,9 @@ def run_update(
     _check_manifest_matches_files(root, catalog, previous)
     first_fetch = _first_fetch_names(root, catalog)
     if not fetch and first_fetch:
-        raise ValueError(f"처음 받을 고정 자료가 있어 받지 않는 갱신(--no-fetch)을 할 수 없습니다: {sorted(first_fetch)}")
+        raise ValueError(
+            f"처음 받을 고정 자료가 있어 받지 않는 갱신(--no-fetch)을 할 수 없습니다: {sorted(first_fetch)}"
+        )
     allowlist = load_allowlist(root / ALLOWLIST_PATH)
 
     outcomes: dict[str, _DatasetOutcome] = {}
@@ -242,7 +244,8 @@ def run_update(
     failures = tuple(remaining_failures(_new_day_failures(by_name, outcomes, root, not_ready_names), allowlist))
     if abnormal or failures or not_ready:
         logger.warning(
-            f"멈춤 — 비정상 {len(abnormal)}건 · 신규 일자 실패 {len(failures)}건 · 아직 끝나지 않은 날 {len(not_ready)}건, " "아무 파일도 쓰지 않았습니다"
+            f"멈춤 — 비정상 {len(abnormal)}건 · 신규 일자 실패 {len(failures)}건 · 아직 끝나지 않은 날 {len(not_ready)}건, "
+            "아무 파일도 쓰지 않았습니다"
         )
         return UpdateResult(True, abnormal, failures, excluded, accepted, (), not_ready)
 
@@ -262,7 +265,9 @@ def _check_catalog(catalog: Sequence[Dataset], by_name: Mapping[str, Dataset]) -
         if dataset.method is not Method.FIXED and dataset.kind not in _FETCHABLE_KINDS:
             raise ValueError(f"{dataset.name}: 「{dataset.kind.value}」 는 받는 함수가 없어 고정으로만 둘 수 있습니다")
         if dataset.method is not Method.FIXED and dataset.kind in _FIXED_ONLY_KINDS:
-            raise ValueError(f"{dataset.name}: 「{dataset.kind.value}」 는 다시 받을 때의 판정이 없어 고정(최초 수집만 함)으로만 둘 수 있습니다")
+            raise ValueError(
+                f"{dataset.name}: 「{dataset.kind.value}」 는 다시 받을 때의 판정이 없어 고정(최초 수집만 함)으로만 둘 수 있습니다"
+            )
         if dataset.reference is not None and dataset.reference not in by_name:
             raise ValueError(f"{dataset.name} 의 비교 대상 {dataset.reference} 가 자료별 갱신 방식 표에 없습니다")
 
@@ -271,7 +276,9 @@ def _check_options(
     by_name: Mapping[str, Dataset], exclude: Collection[str], accept: Collection[str], fetch: bool
 ) -> None:
     if not fetch and (exclude or accept):
-        raise ValueError("받지 않는 갱신(--no-fetch)에는 --exclude · --accept 를 쓸 수 없습니다 — 판정할 응답이 없습니다")
+        raise ValueError(
+            "받지 않는 갱신(--no-fetch)에는 --exclude · --accept 를 쓸 수 없습니다 — 판정할 응답이 없습니다"
+        )
     both = sorted(set(exclude) & set(accept))
     if both:
         raise ValueError(f"--exclude 와 --accept 에 같은 이름이 있습니다: {both} — 하나만 정하세요")
@@ -350,7 +357,9 @@ def _first_fetch_names(root: Path, catalog: Sequence[Dataset]) -> set[str]:
         else:
             first.add(dataset.name)
     if partial:
-        raise ValueError(f"고정 자료의 파일이 일부만 있습니다: {partial} — 매니페스트와 데이터 파일을 같은 커밋에서 함께 git 이력에서 되살리세요")
+        raise ValueError(
+            f"고정 자료의 파일이 일부만 있습니다: {partial} — 매니페스트와 데이터 파일을 같은 커밋에서 함께 git 이력에서 되살리세요"
+        )
     unfetchable = sorted(name for name in first if _kind_of(catalog, name) not in _FETCHABLE_KINDS)
     if unfetchable:
         raise ValueError(f"고정 자료 파일이 없는데 받는 함수가 없습니다: {unfetchable} — git 이력에서 되살리세요")
@@ -388,7 +397,9 @@ def _fetch_and_judge(
         series = fetch_series(dataset.source_id)
         (path,) = dataset.files
         return _DatasetOutcome(dataset, (_judge_series_file(dataset, path, series, root, cutoff_date, accepted),))
-    raise RuntimeError(f"내부 불변조건 위반: 받는 함수가 없는 종류 {dataset.kind} 가 받기까지 왔습니다 ({dataset.name})")
+    raise RuntimeError(
+        f"내부 불변조건 위반: 받는 함수가 없는 종류 {dataset.kind} 가 받기까지 왔습니다 ({dataset.name})"
+    )
 
 
 def _cut(table: pd.DataFrame, existing: pd.DataFrame | None, cutoff_date: date) -> pd.DataFrame:
@@ -472,7 +483,9 @@ def _fetch_kr_etf(
     krx = fetchers.krx_etf(dataset.source_id)
     yahoo = fetchers.yahoo(f"{dataset.source_id}{_YAHOO_KR_SUFFIX}")
     if (root / raw_path).exists():
-        raise RuntimeError(f"내부 불변조건 위반: 최초 수집만 하는 국내 ETF {dataset.name} 의 원본가 파일이 이미 있습니다")
+        raise RuntimeError(
+            f"내부 불변조건 위반: 최초 수집만 하는 국내 ETF {dataset.name} 의 원본가 파일이 이미 있습니다"
+        )
     raw_file = _judge_plain_prices(dataset, raw_path, krx, root, cutoff_date, accepted)
     dividends = yahoo.events.dividends
     dividend_series = pd.DataFrame(

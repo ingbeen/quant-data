@@ -215,7 +215,10 @@ class TestResolveCutoffDate:
     @pytest.mark.parametrize(
         ("utc_now", "expected"),
         [
-            (datetime(2026, 11, 6, 21, 30, tzinfo=UTC), date(2026, 11, 5)),  # 뉴욕 16:30 EST — 주식은 끝, 금 선물은 거래 중
+            (
+                datetime(2026, 11, 6, 21, 30, tzinfo=UTC),
+                date(2026, 11, 5),
+            ),  # 뉴욕 16:30 EST — 주식은 끝, 금 선물은 거래 중
             (datetime(2026, 11, 6, 22, 59, tzinfo=UTC), date(2026, 11, 5)),  # 뉴욕 17:59 EST — 그날 봉이 끝나기 전
             (datetime(2026, 11, 6, 23, 0, tzinfo=UTC), date(2026, 11, 6)),  # 뉴욕 18:00 EST — 그날 봉이 다 끝남
             (datetime(2026, 7, 1, 21, 59, tzinfo=UTC), date(2026, 6, 30)),  # 뉴욕 17:59 EDT — 서머타임, 끝나기 전

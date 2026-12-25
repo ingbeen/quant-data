@@ -205,7 +205,9 @@ def build_kr_products(
         output = kr_adjusted_path(dataset.name)
         prices[output] = result.prices
         notes[output] = result.notes
-        logger.debug(f"국내 수정주가 {dataset.name}: {len(result.prices):,}행, 야후 분배 대조 어긋남 {len(result.notes)}건")
+        logger.debug(
+            f"국내 수정주가 {dataset.name}: {len(result.prices):,}행, 야후 분배 대조 어긋남 {len(result.notes)}건"
+        )
     return prices, notes
 
 
@@ -237,7 +239,11 @@ def _gold_pairs(root: Path, inputs: _Inputs) -> list[_ProxyPair]:
         _ProxyPair("GLD", chain_label, GLD_ACTUAL_PATH.name, gld_proxy, gld_df),
         _ProxyPair("GC=F", f"{perth_name} (달러)", GOLD_FUTURES_PATH.name, gold.perth_usd, futures_df),
         _ProxyPair(
-            "Perth 달러", f"{perth_name} (호주달러) × {fx_name}", f"{perth_name} (달러)", gold.aud_in_usd, gold.perth_usd
+            "Perth 달러",
+            f"{perth_name} (호주달러) × {fx_name}",
+            f"{perth_name} (달러)",
+            gold.aud_in_usd,
+            gold.perth_usd,
         ),
     ]
 
@@ -285,21 +291,26 @@ def _assumptions_table(
     target_bases = [underlying_path for underlying_path, _, _ in ASSUMPTION_TARGETS]
     uncovered = [run.name for run in runs if run.underlying_path not in target_bases]
     if uncovered:
-        raise ValueError(f"검증 ④ 대상 표(ASSUMPTION_TARGETS)에 기초가 없는 레버리지 상품: {uncovered} — 그 기초를 대상 표에 더하세요")
+        raise ValueError(
+            f"검증 ④ 대상 표(ASSUMPTION_TARGETS)에 기초가 없는 레버리지 상품: {uncovered} — 그 기초를 대상 표에 더하세요"
+        )
 
     results: list[AssumptionResult] = []
     for underlying_path, first_product_path, dividend_target in ASSUMPTION_TARGETS:
         group = [run for run in runs if run.underlying_path == underlying_path]
         if not group:
             raise ValueError(
-                f"검증 ④ 대상 표의 기초 {underlying_path} 를 쓰는 레버리지 상품이 없습니다 — " "상품 표(LEVERAGED_SYNTHETIC_TARGETS)의 기초와 맞추세요"
+                f"검증 ④ 대상 표의 기초 {underlying_path} 를 쓰는 레버리지 상품이 없습니다 — "
+                "상품 표(LEVERAGED_SYNTHETIC_TARGETS)의 기초와 맞추세요"
             )
         end = inputs.prices(first_product_path)[COL_DATE].iloc[0] - timedelta(days=1)
         dividend_gap_rate: float | None = None
         if dividend_target is not None:
             summary = proxy_summaries[dividend_target]
             dividend_gap_rate = annual_gap_rate(summary.proxy_cagr, summary.actual_cagr)
-            logger.debug(f"{dividend_target} 배당 보정 폭: 연 {dividend_gap_rate * 100:.4f}% (① 지수 연 수익을 실물로 맞추는 비율)")
+            logger.debug(
+                f"{dividend_target} 배당 보정 폭: 연 {dividend_gap_rate * 100:.4f}% (① 지수 연 수익을 실물로 맞추는 비율)"
+            )
         results.extend(
             assumption_scenarios(
                 group[0].underlying,

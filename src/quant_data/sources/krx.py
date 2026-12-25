@@ -70,7 +70,9 @@ def load_krx_credentials(path: Path = ENV_PATH) -> None:
         ValueError: 파일이 없거나 키 값이 비었을 때
     """
     if not path.is_file():
-        raise ValueError(f"KRX 자격증명 파일이 없습니다: {path} — data.krx.co.kr 계정({ENV_KRX_ID} · {ENV_KRX_PW})을 담은 .env 를 만드세요")
+        raise ValueError(
+            f"KRX 자격증명 파일이 없습니다: {path} — data.krx.co.kr 계정({ENV_KRX_ID} · {ENV_KRX_PW})을 담은 .env 를 만드세요"
+        )
     load_dotenv(path, override=True)  # 셸에 남은 옛 값보다 .env 를 우선
     missing = [key for key in (ENV_KRX_ID, ENV_KRX_PW) if not os.environ.get(key)]
     if missing:
@@ -124,7 +126,9 @@ def normalize_etf_records(records: Sequence[Mapping[str, Any]]) -> pd.DataFrame:
             raise ValueError(f"KRX 응답 행에 열이 없습니다: {missing} — pykrx · KRX 화면이 바뀌었는지 확인하세요")
         code = str(record["FLUC_TP_CD"]).strip()
         if code not in _SIGN_BY_FLUC_CODE:
-            raise ValueError(f"KRX 등락 구분 '{code}' 을 모릅니다 ({record['TRD_DD']}) — 대비의 부호를 정할 수 없습니다")
+            raise ValueError(
+                f"KRX 등락 구분 '{code}' 을 모릅니다 ({record['TRD_DD']}) — 대비의 부호를 정할 수 없습니다"
+            )
         close = _number(record["TDD_CLSPRC"])
         rows.append(
             {
@@ -145,7 +149,9 @@ def normalize_etf_records(records: Sequence[Mapping[str, Any]]) -> pd.DataFrame:
     required_columns = [*integer_columns, COL_CHANGE_RATE]
     if frame[required_columns].isna().any().any():
         bad = frame.loc[frame[required_columns].isna().any(axis=1), COL_DATE].tolist()
-        raise ValueError(f"KRX 응답에 비어 있는 가격 · 거래량 · 등락률 칸이 있습니다 — 날짜: {bad[:5]} (메우지 않습니다)")
+        raise ValueError(
+            f"KRX 응답에 비어 있는 가격 · 거래량 · 등락률 칸이 있습니다 — 날짜: {bad[:5]} (메우지 않습니다)"
+        )
     frame[integer_columns] = frame[integer_columns].round(0).astype("int64")
     return frame.sort_values(COL_DATE).reset_index(drop=True)
 

@@ -77,7 +77,9 @@ def _cutoff_without_fetch(root: Path, end: date | None) -> date:
         raise ValueError("받지 않는 갱신은 기준일을 바꾸지 않습니다 — --end 를 빼고 실행하세요")
     previous = read_manifest(root / MANIFEST_PATH)
     if previous is None:
-        raise ValueError(f"매니페스트({MANIFEST_PATH})가 없습니다 — 받지 않는 갱신은 매니페스트의 기준일을 씁니다. git 이력에서 되살리세요")
+        raise ValueError(
+            f"매니페스트({MANIFEST_PATH})가 없습니다 — 받지 않는 갱신은 매니페스트의 기준일을 씁니다. git 이력에서 되살리세요"
+        )
     return date.fromisoformat(previous[KEY_CUTOFF])
 
 
@@ -118,16 +120,24 @@ def main() -> int:
         report = format_stop_report(result, run_at=now, cutoff_date=cutoff_date, yfinance_version=YFINANCE_VERSION)
         logger.warning(f"멈춤 — 원인:\n{report}")
         if result.not_ready and not result.abnormal and not result.new_day_failures:
-            logger.error("아무 파일도 쓰지 않았습니다 — 비트코인의 아직 끝나지 않은 날입니다. 위 보고 머리줄의 시각 뒤에 다시 실행하세요")
+            logger.error(
+                "아무 파일도 쓰지 않았습니다 — 비트코인의 아직 끝나지 않은 날입니다. 위 보고 머리줄의 시각 뒤에 다시 실행하세요"
+            )
         else:
-            logger.error("아무 파일도 쓰지 않았습니다 — 위 원인을 확인하고 --exclude · --accept 를 정하거나 허용 목록에 적은 뒤 다시 실행하세요")
+            logger.error(
+                "아무 파일도 쓰지 않았습니다 — 위 원인을 확인하고 --exclude · --accept 를 정하거나 허용 목록에 적은 뒤 다시 실행하세요"
+            )
         return 1
 
     logger.debug(f"썼음: {len(result.written)}개 파일 (매니페스트 {MANIFEST_PATH})")
     if result.excluded:
-        logger.warning(f"제외한 자료(옛 값 · 옛 끝날 그대로): {list(result.excluded)} — 매니페스트에 「제외」로 적었습니다")
+        logger.warning(
+            f"제외한 자료(옛 값 · 옛 끝날 그대로): {list(result.excluded)} — 매니페스트에 「제외」로 적었습니다"
+        )
     if result.accepted:
-        logger.warning(f"받아들인 자료(이번 응답으로 덮어씀): {list(result.accepted)} — 매니페스트에 「받아들임」으로 적었습니다")
+        logger.warning(
+            f"받아들인 자료(이번 응답으로 덮어씀): {list(result.accepted)} — 매니페스트에 「받아들임」으로 적었습니다"
+        )
     return 0
 
 
