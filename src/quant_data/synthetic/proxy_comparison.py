@@ -324,9 +324,7 @@ def pair_summary_record(summary: PairSummary) -> dict[str, object]:
 def round_for_display(df: pd.DataFrame) -> pd.DataFrame:
     """결과 표의 비율 열은 ROUND_RATIO, % 열은 ROUND_PERCENT 자리로 반올림한다. 표에 없는 열은 건너뛴다
     (전체 표와 기간별 표의 열이 다르다)."""
-    digits = {col: ROUND_RATIO for col in RATIO_DISPLAY_COLUMNS} | {
-        col: ROUND_PERCENT for col in PERCENT_DISPLAY_COLUMNS
-    }
+    digits = dict.fromkeys(RATIO_DISPLAY_COLUMNS, ROUND_RATIO) | dict.fromkeys(PERCENT_DISPLAY_COLUMNS, ROUND_PERCENT)
     return df.round({col: digit for col, digit in digits.items() if col in df.columns})
 
 

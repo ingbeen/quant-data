@@ -177,9 +177,9 @@ class TestSimulate:
             underlying_df=_with_high_low(underlying_df),
             leverage=3.0,
             initial_price=30.0,
-            ffr_dict={month: 0.0155 for month in months},
-            expense_dict={month: 0.0095 for month in months},
-            funding_spread={month: 0.006 for month in months},
+            ffr_dict=dict.fromkeys(months, 0.0155),
+            expense_dict=dict.fromkeys(months, 0.0095),
+            funding_spread=dict.fromkeys(months, 0.006),
         )
 
         # Then
@@ -335,8 +335,8 @@ class TestSimulateValidation:
                 leverage=3.0,
                 initial_price=100.0,
                 ffr_dict={"2023-01": 0.045, "2023-02": 0.046},
-                expense_dict={month: 0.0095 for month in months},
-                funding_spread={month: 0.005 for month in months},
+                expense_dict=dict.fromkeys(months, 0.0095),
+                funding_spread=dict.fromkeys(months, 0.005),
             )
 
 

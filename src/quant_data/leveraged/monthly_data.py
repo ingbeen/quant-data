@@ -308,7 +308,7 @@ def build_extended_expense_dict(expense_df: pd.DataFrame, first_month: str) -> d
 
     expense_dict = create_expense_dict(expense_df)
     fill_months = pd.period_range(first_month, min(expense_dict), freq="M").strftime("%Y-%m")[:-1]
-    return {month: DEFAULT_PRE_LISTING_EXPENSE_RATIO for month in fill_months} | expense_dict
+    return dict.fromkeys(fill_months, DEFAULT_PRE_LISTING_EXPENSE_RATIO) | expense_dict
 
 
 # ============================================================

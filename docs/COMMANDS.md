@@ -63,5 +63,6 @@ uv run python validate_project.py --cov
 ## 코드 포맷
 
 ```bash
-uv run black .
+# 포맷 적용 (품질 검증 직전에 — 어긋난 파일이 있으면 검증이 실패한다)
+uv run ruff format .
 ```

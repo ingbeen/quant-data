@@ -211,7 +211,7 @@ def parse_perth_mint_gold_csv(csv_text: str) -> pd.DataFrame:
             continue
         records.append({COL_SOURCE_DATE: day, **values})
 
-    df = pd.DataFrame(records, columns=list(PERTH_COLUMNS)).astype({col: float for col in PERTH_COLUMNS[1:]})
+    df = pd.DataFrame(records, columns=list(PERTH_COLUMNS)).astype(dict.fromkeys(PERTH_COLUMNS[1:], float))
     _validate_perth_table(df)
     return df
 
@@ -264,7 +264,7 @@ def _read_perth_file(path: Path) -> pd.DataFrame:
     if tuple(df.columns) != PERTH_COLUMNS:
         raise ValueError(f"{path} 의 열이 {list(PERTH_COLUMNS)} 가 아닙니다: {list(df.columns)}")
     df[COL_SOURCE_DATE] = pd.to_datetime(df[COL_SOURCE_DATE], format="%Y-%m-%d").dt.date
-    df = df.astype({col: float for col in PERTH_COLUMNS[1:]})
+    df = df.astype(dict.fromkeys(PERTH_COLUMNS[1:], float))
     _validate_perth_table(df)
     return df
 

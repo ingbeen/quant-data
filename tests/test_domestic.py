@@ -63,7 +63,7 @@ def _raw(
             COL_BASE_PRICE: base_list,
             COL_CHANGE_RATE: rate_list,
         }
-    ).astype({col: "int64" for col in [*PRICE_COLUMNS, COL_BASE_PRICE]})
+    ).astype(dict.fromkeys([*PRICE_COLUMNS, COL_BASE_PRICE], "int64"))
 
 
 def _dividends(records: dict[date, float]) -> pd.DataFrame:

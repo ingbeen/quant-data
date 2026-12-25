@@ -105,7 +105,7 @@ def assumption_scenarios(
     scenarios = [
         (SCENARIO_ADOPTED, window, adopted),
         (SCENARIO_UNCAPPED, window, build_cost_inputs(ffr_df, expense_df, first_month, spread_cap=None)),
-        (SCENARIO_ZERO_SPREAD, window, replace(adopted, spread={month: _ZERO_SPREAD for month in adopted.spread})),
+        (SCENARIO_ZERO_SPREAD, window, replace(adopted, spread=dict.fromkeys(adopted.spread, _ZERO_SPREAD))),
     ]
     if dividend_gap_rate is not None:
         scenarios.append((SCENARIO_DIVIDEND, _with_annual_drift(window, dividend_gap_rate), adopted))

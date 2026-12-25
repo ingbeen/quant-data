@@ -45,14 +45,12 @@ class TestMethods:
         method_by_name = {name: dataset.method for name, dataset in BY_NAME.items()}
 
         # Then
-        expected = {
-            name: Method.REFETCH
-            for name in ("SPY", "QQQ", "GLD", "TLT", "TQQQ", "SSO", "QLD", "UPRO", "IAU", "SPTL", "DIA")
-        }
-        expected |= {name: Method.APPEND for name in ("^NDX", "^GSPC", "^DJI", "^IXIC", "FFR", "BTCUSD", *COIN_METRICS)}
-        expected |= {
-            name: Method.FIXED
-            for name in (
+        expected = dict.fromkeys(
+            ("SPY", "QQQ", "GLD", "TLT", "TQQQ", "SSO", "QLD", "UPRO", "IAU", "SPTL", "DIA"), Method.REFETCH
+        )
+        expected |= dict.fromkeys(("^NDX", "^GSPC", "^DJI", "^IXIC", "FFR", "BTCUSD", *COIN_METRICS), Method.APPEND)
+        expected |= dict.fromkeys(
+            (
                 "VFINX",
                 "VUSTX",
                 "GC=F",
@@ -69,8 +67,9 @@ class TestMethods:
                 *KR_ETFS,
                 *KR_INDEXES,
                 *KR_NAVS,
-            )
-        }
+            ),
+            Method.FIXED,
+        )
         assert method_by_name == expected
 
     def test_names_are_unique(self) -> None:
@@ -214,8 +213,8 @@ class TestFiles:
         kinds = {name: d.kind for name, d in BY_NAME.items()}
 
         # Then
-        expected = {name: Kind.YAHOO_FUND for name in BY_NAME}
-        expected |= {name: Kind.YAHOO_INDEX for name in ("^NDX", "^GSPC", "^DJI", "^IXIC", "^VIX")}
+        expected = dict.fromkeys(BY_NAME, Kind.YAHOO_FUND)
+        expected |= dict.fromkeys(("^NDX", "^GSPC", "^DJI", "^IXIC", "^VIX"), Kind.YAHOO_INDEX)
         expected |= {
             "FEAR_GREED": Kind.FEAR_GREED,
             "FFR": Kind.FRED_MONTHLY,
@@ -224,10 +223,10 @@ class TestFiles:
             "AUD_USD": Kind.FRED_DAILY,
             "BTCUSD": Kind.BITSTAMP,
         }
-        expected |= {name: Kind.KRX_ETF for name in KR_ETFS}
-        expected |= {name: Kind.KRX_INDEX for name in KR_INDEXES}
-        expected |= {name: Kind.KRX_NAV for name in KR_NAVS}
-        expected |= {name: Kind.COINMETRICS for name in COIN_METRICS}
+        expected |= dict.fromkeys(KR_ETFS, Kind.KRX_ETF)
+        expected |= dict.fromkeys(KR_INDEXES, Kind.KRX_INDEX)
+        expected |= dict.fromkeys(KR_NAVS, Kind.KRX_NAV)
+        expected |= dict.fromkeys(COIN_METRICS, Kind.COINMETRICS)
         assert kinds == expected
 
     def test_series_decimals(self) -> None:

@@ -336,7 +336,7 @@ def _assumptions_table(
         }
         for r in results
     ]
-    digits = {
-        col: ROUND_PERCENT for col in (DISPLAY_CAGR, DISPLAY_MDD, DISPLAY_SCENARIO_CAGR_DIFF, DISPLAY_SCENARIO_MDD_DIFF)
-    }
+    digits = dict.fromkeys(
+        (DISPLAY_CAGR, DISPLAY_MDD, DISPLAY_SCENARIO_CAGR_DIFF, DISPLAY_SCENARIO_MDD_DIFF), ROUND_PERCENT
+    )
     return pd.DataFrame(rows).round(digits)
